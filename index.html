@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小學生科學展覽會 - 專題研究成果展</title>
+    <style>
+        /* 全域樣式與精緻莫蘭迪綠色調調色盤 */
+        * {
+            box-sizing: border-box;
+        }
+        
+        @page {
+            size: A4;
+            margin: 15mm 12mm;
+            background-color: #f4f7f5;
+        }
+
+        body {
+            font-family: "PingFang TC", "Heiti TC", "Microsoft JhengHei", sans-serif;
+            line-height: 1.6;
+            color: #2c3e35;
+            background-color: #f4f7f5;
+            margin: 0;
+            padding: 0;
+            font-size: 11pt;
+        }
+
+        /* 滿版裝飾性頁首頁尾，專為 WeasyPrint 優化 */
+        .header-banner {
+            background-color: #3b584a;
+            color: #ffffff;
+            margin: -15mm -12mm 20px -12mm;
+            padding: 30px 12mm;
+            text-align: center;
+            border-bottom: 5px solid #8fa89b;
+        }
+
+        .header-banner h1 {
+            font-size: 24pt;
+            margin: 0 0 8px 0;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        .header-banner p {
+            font-size: 12pt;
+            margin: 0;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 100%;
+        }
+
+        /* 區塊樣式 */
+        h2 {
+            font-size: 15pt;
+            color: #23392e;
+            border-left: 5px solid #5a7869;
+            padding-left: 10px;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            page-break-after: avoid;
+        }
+
+        h3 {
+            font-size: 12pt;
+            color: #3b584a;
+            margin-top: 15px;
+            margin-bottom: 8px;
+            page-break-after: avoid;
+        }
+
+        p {
+            margin: 0 0 12px 0;
+            text-align: justify;
+        }
+
+        /* 專案基本資料卡片 */
+        .meta-box {
+            background-color: #ffffff;
+            border: 1px solid #d1ded7;
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 20px;
+            page-break-inside: avoid;
+        }
+
+        .meta-table {
+            display: table;
+            width: 100%;
+        }
+
+        .meta-row {
+            display: table-row;
+        }
+
+        .meta-label {
+            display: table-cell;
+            font-weight: bold;
+            color: #5a7869;
+            width: 20%;
+            padding: 6px 0;
+        }
+
+        .meta-value {
+            display: table-cell;
+            color: #2c3e35;
+            padding: 6px 0;
+        }
+
+        /* 實驗核心亮點 callout */
+        .highlight-box {
+            background-color: #e6eee9;
+            border-right: 4px solid #8fa89b;
+            border-left: 4px solid #8fa89b;
+            padding: 12px 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+            page-break-inside: avoid;
+        }
+
+        /* 流程圖與雙欄式排版採用 table 確保列印無瑕疵 */
+        .layout-table {
+            display: table;
+            width: 100%;
+            margin: 15px 0;
+            border-collapse: separate;
+            border-spacing: 12px 0;
+        }
+
+        .layout-cell {
+            display: table-cell;
+            width: 50%;
+            background: #ffffff;
+            border: 1px solid #d1ded7;
+            border-radius: 6px;
+            padding: 15px;
+            vertical-align: top;
+            page-break-inside: avoid;
+        }
+
+        /* 實驗數據表格 */
+        table.data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: #ffffff;
+            page-break-inside: avoid;
+        }
+
+        table.data-table th {
+            background-color: #4e6e5d;
+            color: #ffffff;
+            font-weight: bold;
+            text-align: center;
+            padding: 8px;
+            font-size: 10.5pt;
+            border: 1px solid #4e6e5d;
+        }
+
+        table.data-table td {
+            padding: 8px;
+            text-align: center;
+            border: 1px solid #d1ded7;
+            font-size: 10pt;
+        }
+
+        table.data-table tr:nth-child(even) {
+            background-color: #f9fbf9;
+        }
+
+        /* 數學公式樣式 (Tier 1) */
+        .math {
+            font-family: 'Times New Roman', Times, serif;
+            font-style: italic;
+            font-weight: bold;
+            color: #23392e;
+        }
+
+        ul, ol {
+            margin: 0 0 15px 0;
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 9pt;
+            color: #7a9485;
+            border-top: 1px solid #d1ded7;
+            padding-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-banner">
+        <h1>臺北市國民小學科學展覽會</h1>
+        <p>作品名稱：校園植物環保驅蚊劑的製作與效果評估</p>
+    </div>
+
+    <div class="container">
+        
+        <div class="meta-box">
+            <div class="meta-table">
+                <div class="meta-row">
+                    <div class="meta-label">研究科別</div>
+                    <div class="meta-value">生活與應用科學科 (環保與生態)</div>
+                </div>
+                <div class="meta-row">
+                    <div class="meta-label">參賽隊員</div>
+                    <div class="meta-value">三年級 / 王小明、林小華</div>
+                </div>
+                <div class="meta-row">
+                    <div class="meta-label">指導老師</div>
+                    <div class="meta-value">張美麗 老師</div>
+                </div>
+            </div>
+        </div>
+
+        <h2>一、研究動機</h2>
+        <p>
+            每到夏季，學校操場與花圃周圍常有許多蚊子肆虐，同學們經常被叮咬得滿身是包，影響上課專注力。市面上販售的化學防蚊液雖然有效，但部分產品含有刺鼻氣味，且對皮膚較敏感的小學生可能造成負擔。因此，我們想到利用校園中常見的天然植物（如：香茅、艾草、薄荷）來萃取天然精油，製作一款既環保、安全又經濟的校園植物驅蚊劑。
+        </p>
+
+        <h2>二、研究目的</h2>
+        <ol>
+            <li>探討校園內哪些常見植物具有較佳的抑蚊與驅蚊效果。</li>
+            <li>比較「不同萃取方法」（水煮法 vs 酒精浸泡法）對驅蚊效果的影響。</li>
+            <li>找出最適合小學生日常使用的防蚊液最佳配方比例。</li>
+        </ol>
+
+        <div class="highlight-box">
+            <strong>核心科學假設：</strong> 
+            我們預測利用酒精浸泡法萃取的植物精華，其揮發速度與防蚊持續時間將優於純水煮法；其中，香茅與薄荷的混和配方將能達到最長的效果。
+        </div>
+
+        <h2>三、實驗材料與方法</h2>
+        <h3>1. 實驗材料</h3>
+        <p>校園新鮮香茅草、艾草、薄荷葉、75% 醫療用酒精、純水、量筒、噴霧瓶、玻璃燒杯。</p>
+
+        <h3>2. 實驗步驟與架構</h3>
+        <div class="layout-table">
+            <div class="layout-row">
+                <div class="layout-cell">
+                    <h3>【A組：水煮萃取法】</h3>
+                    <ol>
+                        <li>稱取新鮮植物葉片各 50 克。</li>
+                        <li>加入 200ml 純水加熱煮沸。</li>
+                        <li>轉小火慢熬 20 分鐘，冷卻後過濾。</li>
+                    </ol>
+                </div>
+                <div class="layout-cell">
+                    <h3>【B組：酒精浸泡法】</h3>
+                    <ol>
+                        <li>稱取新鮮植物葉片各 50 克剪碎。</li>
+                        <li>浸泡於 200ml 的 75% 酒精中。</li>
+                        <li>密封靜置 7 天，過濾出植物萃取液。</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <h2>四、實驗結果與分析</h2>
+        <p>我們在受控環境下，記錄塗抹不同配方後 2 小時內，自願受測者周圍的蚊蟲趨避次數，並計算出驅蚊效率：</p>
+
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>組別 / 植物種類</th>
+                    <th>萃取方式</th>
+                    <th>塗抹前30分鐘</th>
+                    <th>塗抹後60分鐘</th>
+                    <th>塗抹後120分鐘</th>
+                    <th>總評綜合效果</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>A-1 香茅</td>
+                    <td>水煮法</td>
+                    <td>90%</td>
+                    <td>60%</td>
+                    <td>30%</td>
+                    <td>效果衰退快</td>
+                </tr>
+                <tr>
+                    <td>A-2 艾草</td>
+                    <td>水煮法</td>
+                    <td>75%</td>
+                    <td>45%</td>
+                    <td>15%</td>
+                    <td>較不持久</td>
+                </tr>
+                <tr>
+                    <td>B-1 香茅</td>
+                    <td>酒精浸泡</td>
+                    <td>95%</td>
+                    <td>85%</td>
+                    <td>70%</td>
+                    <td>極佳且穩定</td>
+                </tr>
+                <tr>
+                    <td>B-2 薄荷+香茅</td>
+                    <td>酒精浸泡</td>
+                    <td>98%</td>
+                    <td>90%</td>
+                    <td>80%</td>
+                    <td>效果最好、氣味清爽</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p>
+            根據實驗數據，我們定義了防蚊衰減公式：
+            在特定時間 <span class="math">t</span> 內的有效率為 <span class="math">E = E₀ × e^{−kt}</span>，
+            其中 <span class="math">E₀</span> 為初始效率，<span class="math">k</span> 為植物揮發常數。實驗證實混和配方的 <span class="math">k</span> 值最低，表現最穩定。
+        </p>
+
+        <h2>五、討論與結論</h2>
+        <ul>
+            <li><strong>酒精浸泡法大勝：</strong> 酒精能有效提取出植物中的脂溶性精油成分，其防蚊效果顯著優於純水煮法。</li>
+            <li><strong>黃金完美配方：</strong> 「薄荷 + 香茅」以 <span class="math">1:1</span> 比例混合的酒精萃取液，不僅防蚊時效長達 2 小時以上，且薄荷帶來的清涼感非常適合夏天防暑。</li>
+            <li><strong>環保與應用價值：</strong> 本研究成功利用校園閒置植物資源，製作出成本低廉、無化學添加的天然防蚊液，未來可推廣至全校各班級環境消毒與個人防護使用。</li>
+        </ul>
+
+        <div class="footer">
+            本網頁專為 GitHub Pages 靜態託管與成果展示設計 © 2026 校園科學展覽小組
+        </div>
+
+    </div>
+
+</body>
+</html>
